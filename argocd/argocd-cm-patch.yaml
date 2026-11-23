@@ -12,3 +12,7 @@ data:
         jsonPointers:
           - /status
           - /metadata/annotations
+  # webhook 이 들어올 수 없어 git 조회 주기를 줄인다 (기본 120s + jitter 60s).
+  # CI 배포는 Jenkins 가 push 직후 refresh 하므로 이 값은 손으로 push 한 변경용이다
+  timeout.reconciliation: 60s
+  timeout.reconciliation.jitter: 10s
